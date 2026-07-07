@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>tituloooo</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!--  LOCK SCREEN                                           -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div id="lockScreen" class="lock-screen">
+    <canvas id="lockCanvas" class="lock-canvas"></canvas>
+
+    <div class="lock-content">
+      <div class="lock-dots-wrapper">
+        <div class="lock-dots" id="lockDots">
+          <span class="dot" id="dot0"></span>
+          <span class="dot" id="dot1"></span>
+          <span class="dot" id="dot2"></span>
+          <span class="dot" id="dot3"></span>
+        </div>
+        <p class="lock-error" id="lockError"></p>
+      </div>
+
+      <div class="numpad" id="numpad">
+        <div class="numpad-row">
+          <button class="num-btn" data-num="1">
+            <span class="num-main">1</span>
+          </button>
+          <button class="num-btn" data-num="2">
+            <span class="num-main">2</span>
+            <span class="num-sub">ABC</span>
+          </button>
+          <button class="num-btn" data-num="3">
+            <span class="num-main">3</span>
+            <span class="num-sub">DEF</span>
+          </button>
+        </div>
+        <div class="numpad-row">
+          <button class="num-btn" data-num="4">
+            <span class="num-main">4</span>
+            <span class="num-sub">GHI</span>
+          </button>
+          <button class="num-btn" data-num="5">
+            <span class="num-main">5</span>
+            <span class="num-sub">JKL</span>
+          </button>
+          <button class="num-btn" data-num="6">
+            <span class="num-main">6</span>
+            <span class="num-sub">MNO</span>
+          </button>
+        </div>
+        <div class="numpad-row">
+          <button class="num-btn" data-num="7">
+            <span class="num-main">7</span>
+            <span class="num-sub">PQRS</span>
+          </button>
+          <button class="num-btn" data-num="8">
+            <span class="num-main">8</span>
+            <span class="num-sub">TUV</span>
+          </button>
+          <button class="num-btn" data-num="9">
+            <span class="num-main">9</span>
+            <span class="num-sub">WXYZ</span>
+          </button>
+        </div>
+        <div class="numpad-row">
+          <button class="num-btn num-btn--empty" disabled></button>
+          <button class="num-btn" data-num="0">
+            <span class="num-main">0</span>
+          </button>
+          <button class="num-btn num-btn--delete" id="deleteBtn">
+            <svg width="22" height="16" viewBox="0 0 22 16" fill="none">
+              <path d="M8.5 1L1 8L8.5 15M1 8H21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!--  MAIN EXPERIENCE                                       -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div id="mainExperience" class="main-experience hidden">
+
+    <!-- Background layers -->
+    <canvas id="mainCanvas" class="main-canvas"></canvas>
+    <div class="ambient-layer"></div>
+    <div class="gradient-orb orb-1"></div>
+    <div class="gradient-orb orb-2"></div>
+    <div class="gradient-orb orb-3"></div>
+
+    <!-- Hearts container -->
+    <div id="heartsContainer" class="hearts-container"></div>
+
+    <!-- Particles container -->
+    <div id="particlesContainer" class="particles-container"></div>
+
+    <!-- Music Player -->
+    <div id="musicPlayer" class="music-player" data-minimized="false">
+      <div class="music-player-inner">
+        <div class="music-player-header">
+          <div class="music-track-info">
+            <div class="music-icon">♪</div>
+            <div class="music-text">
+              <span class="music-title" id="musicTitle">Canción 1</span>
+              <span class="music-artist">de hanan xd jijidm 🌸</span>
+            </div>
+          </div>
+          <button class="music-minimize-btn" id="musicMinimizeBtn" title="Minimizar">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+        <div class="music-progress-wrapper">
+          <div class="music-progress-bar" id="musicProgressBar">
+            <div class="music-progress-fill" id="musicProgressFill"></div>
+            <div class="music-progress-thumb" id="musicProgressThumb"></div>
+          </div>
+          <div class="music-time">
+            <span id="musicCurrentTime">0:00</span>
+            <span id="musicDuration">0:00</span>
+          </div>
+        </div>
+        <div class="music-controls">
+          <button class="music-btn" id="musicPrev" title="Anterior">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M5 4v12M15 4L9 10l6 6V4z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button class="music-btn music-btn--play" id="musicPlayBtn" title="Reproducir">
+            <svg class="icon-play" width="22" height="22" viewBox="0 0 22 22" fill="none">
+              <path d="M8 5l10 6-10 6V5z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <svg class="icon-pause" width="22" height="22" viewBox="0 0 22 22" fill="none" style="display:none">
+              <path d="M7 4v14M15 4v14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <button class="music-btn" id="musicNext" title="Siguiente">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M15 4v12M5 4l6 6-6 6V4z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+        <div class="music-volume-wrapper">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M2 5H5L8 2v10L5 9H2V5z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M11 4.5c1 .8 1 4.2 0 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+          <input type="range" class="music-volume" id="musicVolume" min="0" max="1" step="0.01" value="0.6" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Music pill (minimized) -->
+    <div id="musicPill" class="music-pill hidden">
+      <div class="music-pill-inner">
+        <div class="music-pill-icon playing-animation">
+          <span></span><span></span><span></span>
+        </div>
+        <span class="music-pill-title" id="musicPillTitle">♪ Canción 1</span>
+        <button class="music-pill-toggle" id="musicPillToggle">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Autoplay button -->
+    <div id="autoplayBtn" class="autoplay-btn hidden">
+      <button id="startMusicBtn" class="start-music-btn">
+        <div class="start-music-icon">♪</div>
+        <span>Tap to start the music</span>
+      </button>
+    </div>
+
+    <!-- Envelope Section -->
+    <section id="envelopeSection" class="envelope-section opacity-0">
+      <div class="envelope-container">
+        <div class="envelope-wrapper" id="envelopeWrapper">
+          <div class="envelope" id="envelope">
+            <!-- Envelope back -->
+            <div class="envelope-back"></div>
+            <!-- Envelope body -->
+            <div class="envelope-body">
+              <div class="envelope-texture"></div>
+              <div class="envelope-lines">
+                <div class="env-line"></div>
+                <div class="env-line"></div>
+                <div class="env-line"></div>
+              </div>
+            </div>
+            <!-- Envelope flap (top) -->
+            <div class="envelope-flap" id="envelopeFlap">
+              <div class="envelope-flap-inner"></div>
+            </div>
+            <!-- Wax seal -->
+            <div class="envelope-seal" id="envelopeSeal">
+              <div class="seal-inner">
+                <div class="seal-heart">❤</div>
+              </div>
+              <div class="seal-glow"></div>
+            </div>
+            <!-- Letter inside envelope -->
+            <div class="letter-inside" id="letterInside">
+              <div class="letter-preview-lines">
+                <div class="lp-line"></div>
+                <div class="lp-line lp-line--short"></div>
+                <div class="lp-line"></div>
+                <div class="lp-line lp-line--medium"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+    </section>
+
+    <!-- Letter Section -->
+    <section id="letterSection" class="letter-section hidden">
+      <div class="letter-scroll-container" id="letterScrollContainer">
+        <div class="letter-paper" id="letterPaper">
+          <div class="letter-paper-texture"></div>
+          <div class="letter-header">
+            <div class="letter-date">tituloooooooooooooooo aeeeeeeeeee xd 🌸</div>
+            <div class="letter-decoration">
+              <span>· · ·</span>
+            </div>
+          </div>
+          <div class="letter-body">
+            <p class="letter-salutation" id="letterSalutation"></p>
+            <div class="letter-text" id="letterText"></div>
+            <div class="letter-signature" id="letterSignature"></div>
+          </div>
+        </div>
+
+        <!-- Gallery Section -->
+        <section id="gallerySection" class="gallery-section">
+          <div class="gallery-title-wrapper">
+            <h2 class="gallery-title">Our memories</h2>
+            <p class="gallery-subtitle">Moments that I keep in my heart</p>
+          </div>
+          <div class="gallery-grid" id="galleryGrid">
+            <div class="gallery-item" data-index="0">
+              <div class="gallery-frame">
+                <img src="1.png" alt="Recuerdo 1" loading="lazy" class="gallery-img" />
+                <div class="gallery-frame-shine"></div>
+              </div>
+            </div>
+            <div class="gallery-item" data-index="1">
+              <div class="gallery-frame">
+                <img src="2.png" alt="Recuerdo 2" loading="lazy" class="gallery-img" />
+                <div class="gallery-frame-shine"></div>
+              </div>
+            </div>
+            <div class="gallery-item" data-index="2">
+              <div class="gallery-frame">
+                <img src="3.png" alt="Recuerdo 3" loading="lazy" class="gallery-img" />
+                <div class="gallery-frame-shine"></div>
+              </div>
+            </div>
+            <div class="gallery-item" data-index="3">
+              <div class="gallery-frame">
+                <img src="4.png" alt="Recuerdo 4" loading="lazy" class="gallery-img" />
+                <div class="gallery-frame-shine"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="experience-footer">
+          <div class="footer-hearts">
+            <span>💗</span><span>💕</span><span>💗</span>
+          </div>
+          <p class="footer-text">With all the love in the world,</p>
+          <p class="footer-name">Hanan</p>
+          <div class="footer-decoration">· · · · ·</div>
+        </footer>
+      </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox hidden">
+      <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+      <div class="lightbox-content">
+        <img id="lightboxImg" src="" alt="" class="lightbox-img" />
+        <button class="lightbox-close" id="lightboxClose">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M2 2l14 14M16 2L2 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Touch hearts effect container -->
+    <div id="touchHeartsContainer" class="touch-hearts-container"></div>
+
+  </div>
+
+  <!-- Audio elements -->
+  <audio id="audio1" src="1 music.mp3" preload="none"></audio>
+  <audio id="audio2" src="2 music.mp3" preload="none"></audio>
+  <audio id="audio3" src="3 music.mp3" preload="none"></audio>
+  <audio id="audio4" src="4 music.mp3" preload="none"></audio>
+  <audio id="audio5" src="5 music.mp3" preload="none"></audio>
+  <audio id="audio6" src="6 music.mp3" preload="none"></audio>
+  <audio id="audio7" src="7 music.mp3" preload="none"></audio>
+  <audio id="audio8" src="8 music.mp3" preload="none"></audio>
+  <audio id="audio9" src="9 music.mp3" preload="none"></audio>
+  <audio id="audio10" src="10 music.mp3" preload="none"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
